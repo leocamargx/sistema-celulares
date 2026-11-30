@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sistema Celulares | Assistência técnica Android e iPhone em Campo Limpo Paulista</title>
+<meta name="description" content="Assistência técnica especializada em Android e iPhone desde 2009. Cinco lojas próprias em Campo Limpo Paulista, venda de aparelhos novos e serviço de leva e traz.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="canonical" href="{{DOMINIO}}/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Sistema Celulares | Assistência técnica Android e iPhone">
+<meta property="og:description" content="Desde 2009 em Campo Limpo Paulista. Cinco lojas próprias e leva e traz: buscamos o seu celular onde você estiver.">
+<meta property="og:image" content="{{DOMINIO}}/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{{JSONLD}}</script>
+<style>
+:root{
+  --bg:#0A0A0A; --bg2:#101010; --card:#141414; --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --tx:#F4F2EF; --mut:#A19C96; --mut2:#6F6A65;
+  --or:#F7913F; --or2:#E8691E; --or3:#FFB46B; --cream:#F5F1EB; --ink:#151312;
+  --grad:linear-gradient(120deg,#FFB46B 0%,#F7913F 45%,#E8691E 100%);
+  --r:22px; --ease:cubic-bezier(.2,.8,.2,1); --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.wrap{width:min(var(--max),100% - 40px);margin-inline:auto}
+::selection{background:var(--or);color:#111}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:8px}
+
+/* grão de filme sobre tudo */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- tipografia ---------- */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--or)}
+.eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--grad)}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.02}
+h2{font-size:clamp(2.1rem,4.6vw,3.6rem)}
+.lead{font-size:clamp(1.02rem,1.5vw,1.18rem);color:var(--mut);max-width:56ch}
+.grad-tx{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- botões ---------- */
+.btn{--h:56px;transition:translate .35s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease),background .3s;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:var(--h);padding:0 26px;border-radius:999px;font-weight:700;font-size:1rem;letter-spacing:-.01em;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s;will-change:transform;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-or{background:var(--grad);color:#140b04;box-shadow:0 10px 30px -10px rgba(247,145,63,.65),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-or:hover{box-shadow:0 18px 44px -12px rgba(247,145,63,.8),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-gh{border:1px solid var(--line2);color:var(--tx);background:rgba(255,255,255,.02)}
+.btn-gh:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.25)}
+.btn .shine{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.btn .shine::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 4.5s 2s infinite}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+
+/* ---------- header ---------- */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+.hdr.on{background:rgba(10,10,10,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-color:var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.hdr .logo svg{height:54px;width:auto}
+.nav{display:flex;gap:6px}
+.nav a{padding:10px 14px;border-radius:999px;font-size:.92rem;font-weight:600;color:var(--mut);transition:color .25s,background .25s}
+.nav a:hover{color:var(--tx);background:rgba(255,255,255,.05)}
+.hdr .btn{--h:44px;padding:0 18px;font-size:.9rem}
+@media (max-width:920px){.nav{display:none}.hdr .logo svg{height:40px}}
+@media (max-width:420px){.hdr .btn span.lbl{display:none}.hdr .btn{padding:0 14px}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;
+  background:radial-gradient(60% 55% at 78% 48%,rgba(247,145,63,.20),transparent 70%),radial-gradient(40% 40% at 10% 100%,rgba(232,105,30,.10),transparent 70%)}
+.hero .grid-bg{position:absolute;inset:0;z-index:-1;opacity:.5;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(70% 70% at 60% 45%,#000 10%,transparent 75%);mask-image:radial-gradient(70% 70% at 60% 45%,#000 10%,transparent 75%)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:40px}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.5rem);margin:22px 0 24px}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(105%);animation:up 1s var(--ease) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}
+@keyframes up{to{transform:none}}
+.hero .lead{margin-bottom:34px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px}
+.chip{display:inline-flex;align-items:center;gap:9px;padding:9px 15px 9px 11px;border:1px solid var(--line);border-radius:999px;font-size:.88rem;font-weight:600;color:#d9d4cf;background:rgba(255,255,255,.025)}
+.chip i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(247,145,63,.14);color:var(--or)}
+.chip i svg{width:13px;height:13px}
+.fade-in{opacity:0;transform:translateY(16px);animation:fin .9s var(--ease) forwards}
+@keyframes fin{to{opacity:1;transform:none}}
+
+/* palco do celular */
+.stage{position:relative;aspect-ratio:1/1.12;width:100%;max-width:560px;justify-self:center}
+.stage .orbit{position:absolute;inset:-4% -12%;width:124%;height:108%;pointer-events:none}
+.stage .orbit.back{z-index:0}.stage .orbit.front{z-index:3}
+.phone{position:absolute;left:50%;top:50%;width:50%;transform:translate(-50%,-50%) rotate(-6deg);z-index:2;filter:drop-shadow(0 40px 60px rgba(0,0,0,.7)) drop-shadow(0 0 80px rgba(247,145,63,.15));animation:bob 7s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,-50%) rotate(-6deg)}50%{transform:translate(-50%,-53%) rotate(-4.5deg)}}
+.phone .crack{stroke-dasharray:1;stroke-dashoffset:1;animation:crack 7s var(--ease) infinite}
+.phone .crack.c2{animation-delay:.08s}.phone .crack.c3{animation-delay:.16s}.phone .crack.c4{animation-delay:.12s}.phone .crack.c5{animation-delay:.2s}
+@keyframes crack{0%{stroke-dashoffset:1;opacity:1}7%{stroke-dashoffset:0;opacity:1}44%{opacity:1;stroke-dashoffset:0}54%,100%{opacity:0;stroke-dashoffset:0}}
+.phone .dim{animation:dim 7s ease infinite}
+@keyframes dim{0%{opacity:0}6%,44%{opacity:.55}56%,100%{opacity:0}}
+.phone .scan{animation:scan 7s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes scan{0%,30%{transform:translateY(-120px);opacity:0}33%{opacity:1}55%{transform:translateY(600px);opacity:1}58%,100%{transform:translateY(600px);opacity:0}}
+.phone .ok{transform-box:fill-box;transform-origin:center;animation:ok 7s var(--ease) infinite}
+@keyframes ok{0%,54%{opacity:0;transform:scale(.6)}62%,90%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+.phone .okpath{stroke-dasharray:1;stroke-dashoffset:1;animation:okp 7s var(--ease) infinite}
+@keyframes okp{0%,58%{stroke-dashoffset:1}68%,100%{stroke-dashoffset:0}}
+.phone .oktx{animation:oktx 7s var(--ease) infinite}
+@keyframes oktx{0%,62%{opacity:0;transform:translateY(8px)}70%,90%{opacity:1;transform:none}97%,100%{opacity:0}}
+.phone .glow{animation:glow 7s ease infinite}
+@keyframes glow{0%,54%{opacity:0}66%,90%{opacity:1}100%{opacity:0}}
+.tag{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;padding:11px 16px 11px 12px;border-radius:16px;background:rgba(22,22,22,.78);border:1px solid var(--line2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-weight:700;font-size:.88rem;box-shadow:0 20px 40px -20px #000;animation:float 6s ease-in-out infinite}
+.tag small{display:block;font-weight:500;color:var(--mut);font-size:.74rem;margin-top:1px}
+.tag i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--grad);color:#140b04;flex:none}
+.tag i svg{width:18px;height:18px}
+.tag.t1{left:-2%;top:16%}.tag.t2{right:-4%;top:46%;animation-delay:-2s}.tag.t3{left:4%;bottom:10%;animation-delay:-4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:26px;height:42px;border:2px solid var(--line2);border-radius:14px}
+.scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;border-radius:2px;background:var(--or);transform:translateX(-50%);animation:wheel 2s infinite}
+@keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,14px)}}
+@media (max-width:920px){
+  .hero{padding-top:110px;min-height:auto}
+  .hero .wrap{grid-template-columns:1fr;gap:10px}
+  .stage{max-width:380px;margin-top:30px}
+  .tag{font-size:.8rem;padding:9px 12px 9px 10px}.tag i{width:28px;height:28px}
+  .tag.t1{left:0}.tag.t2{right:0}
+  .scroll-hint{display:none}
+}
+
+/* ---------- faixa rolante ---------- */
+.marquee{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:20px 0;position:relative}
+.marquee .track{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee span{display:flex;align-items:center;gap:28px;padding-right:28px;font-size:clamp(1.1rem,2vw,1.5rem);font-weight:700;letter-spacing:-.02em;color:#cfc9c3;white-space:nowrap}
+.marquee span b{width:9px;height:9px;border-radius:50%;background:var(--grad);flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- seções ---------- */
+section{position:relative;scroll-margin-top:70px}
+.sec{padding:clamp(90px,12vw,150px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px 60px;margin-bottom:56px;flex-wrap:wrap}
+.sec-head>div{flex:1 1 480px}.sec-head>.lead{flex:0 1 400px;padding-bottom:8px}
+.sec-head h2{max-width:16ch;margin-top:16px}
+.sec-head .lead{max-width:44ch}
+
+/* números */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg2)}
+.stat{padding:38px 34px;border-right:1px solid var(--line);position:relative}
+.stat:last-child{border-right:0}
+.stat .n{font-size:clamp(3rem,6vw,4.6rem);font-weight:800;letter-spacing:-.05em;line-height:1}
+.stat .n sup{font-size:.4em;vertical-align:top;position:relative;top:.35em;margin-left:4px}
+.stat p{color:var(--mut);margin-top:12px;font-weight:500}
+@media (max-width:760px){.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border-bottom:0}}
+
+/* serviços */
+.svc{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+.card{position:relative;border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:clamp(28px,4vw,44px);overflow:hidden;isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(247,145,63,.13),transparent 60%)}
+.card:hover::before{opacity:1}
+.card .ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(247,145,63,.12);color:var(--or);margin-bottom:26px}
+.card .ico svg{width:28px;height:28px}
+.card h3{font-size:clamp(1.6rem,2.6vw,2.2rem);margin-bottom:12px}
+.card p{color:var(--mut)}
+.list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-top:28px}
+.list li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.98rem}
+.list li::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;background:rgba(247,145,63,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F7913F' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat}
+.brands{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.brands span{padding:8px 14px;border-radius:999px;border:1px solid var(--line2);font-weight:700;font-size:.85rem}
+.card.dev{background:linear-gradient(160deg,#1b1410 0%,#141414 55%)}
+.card .mini{display:flex;align-items:center;gap:12px;margin-top:30px;padding-top:24px;border-top:1px solid var(--line);color:var(--mut);font-size:.93rem}
+.card .mini svg{width:20px;height:20px;color:var(--or);flex:none}
+.card .deco{position:absolute;right:-60px;bottom:-60px;width:260px;opacity:.9;z-index:-1}
+@media (max-width:860px){.svc{grid-template-columns:1fr}.list{grid-template-columns:1fr}}
+
+/* leva e traz */
+.lt{background:var(--bg2);border-block:1px solid var(--line);overflow:hidden}
+.lt .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.steps{list-style:none;margin-top:40px;display:grid;gap:6px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line);counter-increment:s}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:"0" counter(s);font-weight:800;font-size:1.05rem;color:var(--or);width:52px;height:52px;border-radius:50%;border:1px solid rgba(247,145,63,.35);display:grid;place-items:center}
+.steps b{display:block;font-size:1.12rem;margin-bottom:2px}
+.steps span{color:var(--mut)}
+.map{position:relative;border-radius:28px;border:1px solid var(--line);background:#0d0d0d;overflow:hidden;aspect-ratio:1.15/1}
+.map svg{width:100%;height:100%}
+.map .route{stroke-dasharray:1;stroke-dashoffset:var(--p,1)}
+.pin-lbl{font:700 15px "Plus Jakarta Sans",sans-serif;fill:#F4F2EF}
+.pin-sub{font:500 12px "Plus Jakarta Sans",sans-serif;fill:#A19C96}
+@media (max-width:920px){.lt .wrap{grid-template-columns:1fr;gap:40px}}
+
+/* empresas */
+.biz{border-radius:32px;overflow:hidden;position:relative;background:var(--grad);color:#170c04;padding:clamp(36px,6vw,80px);display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;isolation:isolate}
+.biz::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 90% at 100% 0%,rgba(255,255,255,.35),transparent 60%),radial-gradient(50% 80% at 0% 100%,rgba(120,40,0,.25),transparent 60%)}
+.biz .eyebrow{color:#3a1d06}.biz .eyebrow::before{background:#3a1d06}
+.biz h2{margin:16px 0 18px;max-width:14ch}
+.biz p{font-size:1.1rem;max-width:46ch;color:#3a1d06;font-weight:500}
+.biz .btn-dk{background:#120b06;color:#fff;margin-top:30px}
+.biz .btn-dk:hover{box-shadow:0 16px 40px -14px rgba(0,0,0,.6)}
+.biz ul{list-style:none;display:grid;gap:12px}
+.biz li{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:16px 18px;font-weight:700;backdrop-filter:blur(6px)}
+.biz li i{width:40px;height:40px;border-radius:12px;background:#120b06;color:var(--or);display:grid;place-items:center;flex:none}
+.biz li i svg{width:20px;height:20px}
+.biz .ring{position:absolute;right:-180px;top:-120px;width:620px;z-index:-1;opacity:.35}
+@media (max-width:860px){.biz{grid-template-columns:1fr}}
+
+/* história (seção clara) */
+.hist{background:var(--cream);color:var(--ink)}
+.hist .eyebrow{color:var(--or2)}
+.hist .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.hist h2{margin:16px 0 22px}
+.hist p{color:#5a534d;font-size:1.08rem;max-width:50ch}
+.hist blockquote{margin-top:34px;padding-left:22px;border-left:3px solid var(--or);font-size:clamp(1.25rem,2.2vw,1.6rem);font-weight:700;letter-spacing:-.02em;line-height:1.3;color:var(--ink)}
+.year{position:relative}
+.year .big{font-size:clamp(7rem,17vw,15rem);font-weight:800;letter-spacing:-.07em;line-height:.85;color:var(--ink)}
+.year .big span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tl{display:flex;align-items:center;gap:16px;margin-top:34px}
+.tl .bar{flex:1;height:3px;border-radius:3px;background:#e2dbd2;position:relative;overflow:hidden}
+.tl .bar::after{content:"";position:absolute;inset:0;background:var(--grad);transform-origin:left;transform:scaleX(var(--p,0));transition:transform 1.6s var(--ease)}
+.tl b{font-size:1rem}.tl small{display:block;color:#8a827a;font-weight:600;font-size:.8rem}
+@media (max-width:860px){.hist .wrap{grid-template-columns:1fr;gap:40px}}
+
+/* lojas */
+.stores{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.store{grid-column:span 2;border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:28px;display:flex;flex-direction:column;gap:14px;transition:transform .45s var(--ease),border-color .3s;position:relative;overflow:hidden;isolation:isolate}
+.store::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(247,145,63,.12),transparent 60%)}
+.store:hover{transform:translateY(-6px);border-color:rgba(247,145,63,.35)}
+.store:hover::before{opacity:1}
+.store:nth-child(4){grid-column:2/span 2}
+.store .top{display:flex;justify-content:space-between;align-items:center}
+.store .num{font-weight:800;font-size:.8rem;letter-spacing:.14em;color:var(--or);text-transform:uppercase}
+.store .pin{width:42px;height:42px;border-radius:13px;background:rgba(247,145,63,.12);display:grid;place-items:center;color:var(--or)}
+.store .pin svg{width:20px;height:20px}
+.store h3{font-size:1.45rem;letter-spacing:-.025em}
+.store p{color:var(--mut);font-size:.95rem}
+.store .hr{font-size:.86rem;color:#cfc9c3;display:flex;gap:8px;align-items:center}
+.store .hr svg{width:16px;height:16px;color:var(--mut)}
+.store .go{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.92rem}
+.store .go svg{width:18px;height:18px;transition:transform .35s var(--ease)}
+.store:hover .go svg{transform:translateX(4px)}
+@media (max-width:980px){.stores{grid-template-columns:1fr 1fr}.store,.store:nth-child(4){grid-column:auto}.store:last-child{grid-column:1/-1}}
+@media (max-width:600px){.stores{grid-template-columns:1fr}.store:last-child{grid-column:auto}}
+
+/* cta final */
+.final{text-align:center;overflow:hidden;isolation:isolate}
+.final .halo{position:absolute;left:50%;top:50%;width:min(1100px,140vw);transform:translate(-50%,-50%);z-index:-1;opacity:.9}
+.final h2{font-size:clamp(2.4rem,6vw,5rem);max-width:15ch;margin:18px auto 22px}
+.final .lead{margin:0 auto 38px}
+.final .cta-row{justify-content:center}
+
+/* rodapé */
+footer{border-top:1px solid var(--line);padding:50px 0 calc(40px + env(safe-area-inset-bottom))}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+footer .logo svg{height:52px;width:auto}
+footer p,footer a.s{color:var(--mut2);font-size:.88rem}
+footer a.s:hover{color:var(--tx)}
+footer .soc{display:flex;gap:10px}
+footer .soc a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:background .3s,color .3s}
+footer .soc a:hover{background:var(--or);color:#140b04;border-color:var(--or)}
+footer .soc svg{width:20px;height:20px}
+.legal{width:100%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:26px;margin-top:6px;border-top:1px solid var(--line)}
+
+/* botão flutuante */
+.fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;width:62px;height:62px;border-radius:50%;background:#25D366;display:grid;place-items:center;color:#fff;box-shadow:0 14px 34px -10px rgba(37,211,102,.7);transform:scale(0);transition:transform .5s var(--ease)}
+.fab.on{transform:scale(1)}
+.fab svg{width:30px;height:30px}
+.fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:ping 2.4s infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+
+/* revelação no scroll */
+[data-r]{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+[data-r].in{opacity:1;transform:none}
+[data-r="l"]{transform:translateX(-40px)}[data-r="s"]{transform:scale(.94)}
+
+/* logo: swoosh se desenha */
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s .25s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.wm-in{opacity:0;animation:fin .8s .1s var(--ease) forwards}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  [data-r]{opacity:1;transform:none}
+  .phone .crack,.phone .dim,.phone .scan{display:none}.phone .ok,.phone .oktx,.phone .glow{opacity:1}.phone .okpath{stroke-dashoffset:0}
+  .marquee .track{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ícones reaproveitados -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.39 9.39 0 0 1-1.44-5.01c0-5.2 4.23-9.42 9.43-9.42 2.52 0 4.89.98 6.67 2.77a9.36 9.36 0 0 1 2.76 6.66c0 5.2-4.23 9.42-9.43 9.42M20.07 3.98A11.27 11.27 0 0 0 12.05.66C5.8.66.7 5.75.7 12c0 2 .52 3.95 1.52 5.67L.6 23.55l6.02-1.58a11.33 11.33 0 0 0 5.42 1.38h.01c6.25 0 11.34-5.09 11.35-11.34 0-3.03-1.18-5.88-3.33-8.03"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a4 4 0 0 0 5 5l-8.5 8.5a2.1 2.1 0 0 1-3-3l8.5-8.5a4 4 0 0 1-2-2zM14.7 6.3l2.6-2.6a4 4 0 0 1 3 3l-2.6 2.6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 5.5h3M11 18.5h2"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M5.5 12.5l4.2 4.2 8.8-9.4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-7-6.1-7-11.6a7 7 0 1 1 14 0c0 5.5-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3.2v2.8h-7"/><circle cx="6.5" cy="17.5" r="1.9"/><circle cx="17" cy="17.5" r="1.9"/></g></symbol>
+  <symbol id="i-bld" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5.5L13 3v18M13 9l7 2.2V21M2.5 21h19M7.5 8h2M7.5 12h2M7.5 16h2M16.3 14h1M16.3 17.5h1"/></g></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.3"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0M16 4.9a3.3 3.3 0 0 1 0 6.3M18 14.3a6.2 6.2 0 0 1 3.2 5.7"/></g></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6zM9 8V6.5a3 3 0 0 1 6 0V8"/></g></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></g></symbol>
+</svg>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a href="#topo" class="logo" aria-label="Sistema Celulares, início">{{LOGO_NAV}}</a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#servicos">Serviços</a>
+      <a href="#leva-e-traz">Leva e traz</a>
+      <a href="#empresas">Empresas</a>
+      <a href="#historia">Nossa história</a>
+      <a href="#lojas">Lojas</a>
+    </nav>
+    <a class="btn btn-or mag" href="{{WA}}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span class="lbl">Orçamento</span></a>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow fade-in">Assistência técnica · Campo Limpo Paulista</span>
+      <h1><span class="ln"><span>Celular quebrou?</span></span><span class="ln"><span class="grad-tx">A gente resolve.</span></span></h1>
+      <p class="lead fade-in" style="animation-delay:.35s">Especialistas em conserto de Android e iPhone há mais de <strong class="yrs" style="color:var(--tx)">17</strong> anos. Cinco lojas próprias na cidade e leva e traz: buscamos o seu aparelho onde você estiver.</p>
+      <div class="cta-row fade-in" style="animation-delay:.5s">
+        <a class="btn btn-or mag" href="{{WA}}" target="_blank" rel="noopener"><span class="shine"></span><svg><use href="#i-wa"/></svg>Chamar no WhatsApp</a>
+        <a class="btn btn-gh mag" href="#lojas"><svg><use href="#i-pin"/></svg>Encontrar uma loja</a>
+      </div>
+      <div class="chips fade-in" style="animation-delay:.65s">
+        <span class="chip"><i><svg><use href="#i-check"/></svg></i>Desde 2009</span>
+        <span class="chip"><i><svg><use href="#i-check"/></svg></i>5 lojas próprias</span>
+        <span class="chip"><i><svg><use href="#i-check"/></svg></i>Android e iOS</span>
+      </div>
+    </div>
+
+    <div class="stage fade-in" style="animation-delay:.2s" aria-hidden="true">
+      <svg class="orbit back" viewBox="0 0 700 620">
+        <defs><linearGradient id="og1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB46B"/><stop offset="1" stop-color="#E8691E"/></linearGradient></defs>
+        <ellipse cx="350" cy="320" rx="330" ry="104" transform="rotate(-14 350 320)" fill="none" stroke="url(#og1)" stroke-opacity=".28" stroke-width="2"/>
+      </svg>
+      <svg class="phone" viewBox="0 0 300 600">
+        <defs>
+          <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d1d1f"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
+          <linearGradient id="body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3a3c"/><stop offset=".5" stop-color="#1c1c1e"/><stop offset="1" stop-color="#3a3a3c"/></linearGradient>
+          <radialGradient id="glw" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#F7913F" stop-opacity=".55"/><stop offset="1" stop-color="#F7913F" stop-opacity="0"/></radialGradient>
+          <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7913F" stop-opacity="0"/><stop offset=".85" stop-color="#FFB46B" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient>
+          <clipPath id="scrclip"><rect x="16" y="16" width="268" height="568" rx="38"/></clipPath>
+        </defs>
+        <rect x="4" y="4" width="292" height="592" rx="50" fill="url(#body)"/>
+        <rect x="9" y="9" width="282" height="582" rx="46" fill="#0a0a0a"/>
+        <g clip-path="url(#scrclip)">
+          <rect x="16" y="16" width="268" height="568" fill="url(#scr)"/>
+          <rect class="glow" x="16" y="16" width="268" height="568" fill="url(#glw)"/>
+          <!-- interface -->
+          <text x="44" y="64" fill="#F4F2EF" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="15">9:41</text>
+          <g fill="#F4F2EF"><rect x="222" y="54" width="22" height="10" rx="3" fill="none" stroke="#F4F2EF" stroke-width="1.5"/><rect x="224.5" y="56.5" width="15" height="5" rx="1.5"/><rect x="245" y="57" width="2" height="4" rx="1"/></g>
+          <g class="ok"><circle cx="150" cy="268" r="58" fill="none" stroke="#F7913F" stroke-width="5" opacity=".25"/><circle cx="150" cy="268" r="58" fill="#F7913F" fill-opacity=".1"/>
+            <path class="okpath" d="M124 270l18 18 34-38" fill="none" stroke="#FFB46B" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></g>
+          <g class="oktx"><text x="150" y="370" text-anchor="middle" fill="#F4F2EF" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="24">Consertado</text>
+            <text x="150" y="396" text-anchor="middle" fill="#A19C96" font-family="Plus Jakarta Sans,sans-serif" font-weight="500" font-size="14">Pronto para retirar</text>
+            <rect x="70" y="470" width="160" height="44" rx="22" fill="#F7913F"/><text x="150" y="498" text-anchor="middle" fill="#140b04" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="15">Sistema Celulares</text></g>
+          <rect class="dim" x="16" y="16" width="268" height="568" fill="#000"/>
+          <!-- rachaduras -->
+          <g fill="none" stroke="#f2f2f2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+            <path class="crack" pathLength="1" d="M196 236 L222 210 L238 214 L262 180 L290 168"/>
+            <path class="crack c2" pathLength="1" d="M196 236 L176 200 L182 170 L160 130 L166 96 L150 60"/>
+            <path class="crack c3" pathLength="1" d="M196 236 L150 252 L120 290 L86 296 L50 340 L10 352"/>
+            <path class="crack c4" pathLength="1" d="M196 236 L214 280 L206 320 L236 372 L232 420 L262 470"/>
+            <path class="crack c5" pathLength="1" d="M196 236 L240 250 L270 300 L300 306"/>
+            <path class="crack c3" pathLength="1" d="M182 170 L140 176 M120 290 L130 330 L112 380 M206 320 L170 340" stroke-width="1.3"/>
+            <path class="crack c2" pathLength="1" d="M196 236 m-14 0 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0" stroke-width="1.4"/>
+          </g>
+          <rect class="scan" x="16" y="0" width="268" height="90" fill="url(#beam)"/>
+        </g>
+        <rect x="112" y="28" width="76" height="24" rx="12" fill="#000"/>
+      </svg>
+      <svg class="orbit front" viewBox="0 0 700 620">
+        <defs><linearGradient id="og2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB46B"/><stop offset=".6" stop-color="#F7913F"/><stop offset="1" stop-color="#E8691E"/></linearGradient>
+          <filter id="dotg" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="4"/></filter></defs>
+        <g transform="rotate(-14 350 320)">
+          <path id="frontArc" d="M20 320 A330 104 0 0 0 680 320" fill="none" stroke="url(#og2)" stroke-width="7" stroke-linecap="round"/>
+          <circle r="9" fill="#FFB46B" filter="url(#dotg)"><animateMotion dur="6s" repeatCount="indefinite" rotate="auto"><mpath href="#frontArc"/></animateMotion></circle>
+          <circle r="4.5" fill="#fff"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#frontArc"/></animateMotion></circle>
+        </g>
+      </svg>
+      <div class="tag t1"><i><svg><use href="#i-tool"/></svg></i><div>Diagnóstico<small>rápido e transparente</small></div></div>
+      <div class="tag t2"><i><svg><use href="#i-truck"/></svg></i><div>Leva e traz<small>buscamos onde você está</small></div></div>
+      <div class="tag t3"><i><svg><use href="#i-phone"/></svg></i><div>Android e iPhone<small>conserto e aparelhos novos</small></div></div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
+</section>
+
+<!-- FAIXA -->
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Troca de tela <b></b> Bateria <b></b> Conector de carga <b></b> Câmera <b></b> Alto-falante e microfone <b></b> Software <b></b> Vidro traseiro <b></b> iPhone <b></b> Samsung <b></b> Motorola <b></b> Xiaomi <b></b></span>
+    <span>Troca de tela <b></b> Bateria <b></b> Conector de carga <b></b> Câmera <b></b> Alto-falante e microfone <b></b> Software <b></b> Vidro traseiro <b></b> iPhone <b></b> Samsung <b></b> Motorola <b></b> Xiaomi <b></b></span>
+  </div>
+</div>
+
+<!-- NÚMEROS -->
+<section class="sec" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="stats" data-r>
+      <div class="stat"><div class="n"><span data-count="17" class="yrs">0</span><sup class="grad-tx">anos</sup></div><p>cuidando dos celulares de Campo Limpo Paulista</p></div>
+      <div class="stat"><div class="n"><span data-count="5">0</span><sup class="grad-tx">lojas</sup></div><p>próprias na cidade, perto de você</p></div>
+      <div class="stat"><div class="n"><span data-count="2">0</span><sup class="grad-tx">sistemas</sup></div><p>Android e iOS, com o mesmo cuidado</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="sec" id="servicos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div data-r><span class="eyebrow">O que a gente faz</span><h2>Conserto e venda, num só lugar.</h2></div>
+      <p class="lead" data-r style="--d:.1s">Você entra com o celular com defeito e sai com ele funcionando. Ou sai com um novo.</p>
+    </div>
+    <div class="svc">
+      <article class="card" data-r>
+        <div class="ico"><svg><use href="#i-tool"/></svg></div>
+        <h3>Assistência técnica</h3>
+        <p>Diagnóstico e conserto de celulares Android e iPhone, feito por quem trabalha com isso todos os dias desde 2009.</p>
+        <ul class="list">
+          <li>Troca de tela</li><li>Troca de bateria</li><li>Conector de carga</li><li>Câmera e áudio</li><li>Vidro traseiro</li><li>Software e atualização</li>
+        </ul>
+      </article>
+      <article class="card dev" data-r style="--d:.12s">
+        <div class="ico"><svg><use href="#i-phone"/></svg></div>
+        <h3>Aparelhos novos</h3>
+        <p>Toda a linha iPhone e os principais modelos Android. Venha conhecer na loja mais perto de você.</p>
+        <div class="brands"><span>iPhone</span><span>Android</span></div>
+        <div class="mini"><svg><use href="#i-bag"/></svg>Também temos capinhas, películas e acessórios.</div>
+        <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="100" rx="96" ry="34" transform="rotate(-20 100 100)" fill="none" stroke="#F7913F" stroke-opacity=".35" stroke-width="2"/><ellipse cx="100" cy="100" rx="70" ry="24" transform="rotate(-20 100 100)" fill="none" stroke="#F7913F" stroke-opacity=".18" stroke-width="2"/></svg>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- LEVA E TRAZ -->
+<section class="sec lt" id="leva-e-traz">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" data-r>Leva e traz</span>
+      <h2 data-r style="--d:.06s;margin-top:16px">Você nem precisa sair de casa.</h2>
+      <p class="lead" data-r style="--d:.12s;margin-top:20px">Temos um serviço próprio de leva e traz. A gente busca o seu celular em casa, na empresa ou no trabalho e devolve consertado.</p>
+      <ol class="steps">
+        <li data-r style="--d:.1s"><div><b>Você chama no WhatsApp</b><span>Conta o problema e combina o melhor horário.</span></div></li>
+        <li data-r style="--d:.18s"><div><b>A gente busca o aparelho</b><span>Em casa, na empresa ou onde você estiver.</span></div></li>
+        <li data-r style="--d:.26s"><div><b>Devolvemos consertado</b><span>No mesmo endereço, pronto para usar.</span></div></li>
+      </ol>
+      <a class="btn btn-or mag" href="{{WA_LT}}" target="_blank" rel="noopener" style="margin-top:30px" data-r><svg><use href="#i-wa"/></svg>Agendar uma coleta</a>
+    </div>
+    <div class="map" data-r="s" id="ltmap" aria-hidden="true">
+      <svg viewBox="0 0 560 490">
+        <defs>
+          <pattern id="streets" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0V56" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/></pattern>
+          <linearGradient id="rg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFB46B"/><stop offset="1" stop-color="#E8691E"/></linearGradient>
+          <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+        </defs>
+        <rect width="560" height="490" fill="url(#streets)"/>
+        <g stroke="rgba(255,255,255,.07)" stroke-width="14" fill="none" stroke-linecap="round">
+          <path d="M-20 140 C120 120 200 180 300 160 S470 90 600 120"/><path d="M80 520 C120 380 90 260 160 160 S180 20 220 -20"/><path d="M-20 380 C160 360 300 420 600 330"/><path d="M400 520 C380 400 430 300 420 180 S460 40 470 -20"/>
+        </g>
+        <path id="rt" d="M110 380 C160 300 220 330 260 260 S330 150 430 130" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+        <path class="route" pathLength="1" d="M110 380 C160 300 220 330 260 260 S330 150 430 130" fill="none" stroke="url(#rg)" stroke-width="5" stroke-linecap="round"/>
+        <g><circle r="16" fill="#F7913F" opacity=".5" filter="url(#soft)"><animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;1;1;0;0" keyTimes="0;.4;.5;.9;1" calcMode="spline" keySplines=".5 0 .5 1;0 0 1 1;.5 0 .5 1;0 0 1 1"><mpath href="#rt"/></animateMotion></circle>
+          <g><animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;1;1;0;0" keyTimes="0;.4;.5;.9;1" calcMode="spline" keySplines=".5 0 .5 1;0 0 1 1;.5 0 .5 1;0 0 1 1"><mpath href="#rt"/></animateMotion>
+            <circle r="15" fill="#140b04" stroke="#FFB46B" stroke-width="2.5"/><use href="#i-truck" x="-9" y="-9" width="18" height="18" color="#FFB46B"/></g></g>
+        <!-- você -->
+        <g transform="translate(110 380)"><circle r="34" fill="#F4F2EF" opacity=".06"/><circle r="22" fill="#1a1a1a" stroke="rgba(255,255,255,.25)"/><use href="#i-pin" x="-11" y="-11" width="22" height="22" color="#F4F2EF"/>
+          <text class="pin-lbl" x="0" y="56" text-anchor="middle">Você</text><text class="pin-sub" x="0" y="74" text-anchor="middle">casa, empresa ou trabalho</text></g>
+        <!-- loja -->
+        <g transform="translate(430 130)"><circle r="40" fill="#F7913F" opacity=".14"><animate attributeName="r" values="30;46;30" dur="2.6s" repeatCount="indefinite"/></circle><circle r="24" fill="url(#rg)"/><use href="#i-tool" x="-12" y="-12" width="24" height="24" color="#140b04"/>
+          <text class="pin-lbl" x="0" y="-40" text-anchor="middle">Sistema Celulares</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- EMPRESAS -->
+<section class="sec" id="empresas">
+  <div class="wrap">
+    <div class="biz" data-r="s">
+      <svg class="ring" viewBox="0 0 600 600" aria-hidden="true"><ellipse cx="300" cy="300" rx="290" ry="110" transform="rotate(-24 300 300)" fill="none" stroke="#fff" stroke-width="3"/><ellipse cx="300" cy="300" rx="230" ry="80" transform="rotate(-24 300 300)" fill="none" stroke="#fff" stroke-width="2"/></svg>
+      <div>
+        <span class="eyebrow">Para empresas</span>
+        <h2>Convênio para a sua empresa.</h2>
+        <p>Fazemos convênios com empresas da região. Os celulares da sua equipe são buscados no local e devolvidos consertados, sem ninguém precisar sair do trabalho.</p>
+        <a class="btn btn-dk mag" href="{{WA_EMP}}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Quero um convênio</a>
+      </div>
+      <ul>
+        <li data-r style="--d:.1s"><i><svg><use href="#i-bld"/></svg></i>Atendimento para empresas</li>
+        <li data-r style="--d:.18s"><i><svg><use href="#i-truck"/></svg></i>Coleta e entrega no local</li>
+        <li data-r style="--d:.26s"><i><svg><use href="#i-team"/></svg></i>Celulares da equipe sempre funcionando</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- HISTÓRIA -->
+<section class="sec hist" id="historia">
+  <div class="wrap">
+    <div class="year" data-r="l">
+      <span class="eyebrow">Nossa história</span>
+      <div class="big" style="margin-top:20px">20<span>09</span></div>
+      <div class="tl" id="tl"><div><b>Maio de 2009</b><small>Fundação</small></div><div class="bar"></div><div style="text-align:right"><b>Hoje</b><small>5 lojas próprias</small></div></div>
+    </div>
+    <div>
+      <h2 data-r>Mais de <span class="yrs">17</span> anos consertando celulares na cidade.</h2>
+      <p data-r style="--d:.08s">A Sistema Celulares é uma loja especializada em assistência técnica para Android e iOS, fundada em maio de 2009. Hoje são cinco lojas próprias em Campo Limpo Paulista, com o mesmo jeito de trabalhar desde o primeiro dia.</p>
+      <blockquote data-r style="--d:.16s">Zelamos pelo comprometimento e pelo profissionalismo com cada cliente.</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- LOJAS -->
+<section class="sec" id="lojas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div data-r><span class="eyebrow">Nossas lojas</span><h2>Cinco lojas. Uma perto de você.</h2></div>
+      <p class="lead" data-r style="--d:.1s">Todas em Campo Limpo Paulista. Escolha a mais próxima e veja a rota.</p>
+    </div>
+    <div class="stores">
+{{LOJAS}}
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="sec final">
+  <svg class="halo" viewBox="0 0 1000 500" aria-hidden="true"><defs><radialGradient id="hl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F7913F" stop-opacity=".22"/><stop offset="1" stop-color="#F7913F" stop-opacity="0"/></radialGradient><linearGradient id="hs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB46B" stop-opacity="0"/><stop offset=".5" stop-color="#F7913F"/><stop offset="1" stop-color="#E8691E" stop-opacity=".2"/></linearGradient></defs>
+    <ellipse cx="500" cy="250" rx="480" ry="230" fill="url(#hl)"/><ellipse cx="500" cy="250" rx="440" ry="120" fill="none" stroke="url(#hs)" stroke-width="2" transform="rotate(-8 500 250)"/></svg>
+  <div class="wrap">
+    <span class="eyebrow" data-r>Fale com a gente</span>
+    <h2 data-r style="--d:.06s">Mande uma mensagem e receba seu orçamento.</h2>
+    <p class="lead" data-r style="--d:.12s">Conte o que aconteceu com o seu celular. A gente responde pelo WhatsApp.</p>
+    <div class="cta-row" data-r style="--d:.18s">
+      <a class="btn btn-or mag" href="{{WA}}" target="_blank" rel="noopener"><span class="shine"></span><svg><use href="#i-wa"/></svg>Chamar no WhatsApp</a>
+      <a class="btn btn-gh mag" href="{{IG}}" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>{{IG_USER}}</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="#topo" class="logo" aria-label="Voltar ao início">{{LOGO_FOOT}}</a>
+    <p>Assistência técnica Android e iOS<br>Campo Limpo Paulista · SP · Desde 2009</p>
+    <div class="soc"><a href="{{WA}}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a><a href="{{IG}}" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a></div>
+    <div class="legal"><p>© <span id="ano">2026</span> Sistema Celulares. Todos os direitos reservados.</p><p>Site por {{CREDITO}}</p></div>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="{{WA}}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // anos desde maio de 2009 (atualiza sozinho)
+  const now = new Date(), yrs = now.getFullYear() - 2009 - (now.getMonth() < 4 ? 1 : 0);
+  document.querySelectorAll('.yrs').forEach(e => { e.textContent = yrs; if (e.dataset.count) e.dataset.count = yrs; });
+  document.getElementById('ano').textContent = now.getFullYear();
+
+  // header e botão flutuante
+  const hdr = document.getElementById('hdr'), fab = document.getElementById('fab');
+  const onScroll = () => { const y = scrollY; hdr.classList.toggle('on', y > 30); fab.classList.toggle('on', y > innerHeight * .7); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // revelar no scroll + contadores + linha do tempo
+  const count = el => {
+    const to = +el.dataset.count, t0 = performance.now(), dur = 1600;
+    const tick = t => { const p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(tick); };
+    reduce ? el.textContent = to : requestAnimationFrame(tick);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; el.classList.add('in');
+    el.querySelectorAll('[data-count]').forEach(count);
+    if (el.id === 'tl' || el.querySelector('#tl')) document.querySelector('#tl .bar').style.setProperty('--p', 1);
+    io.unobserve(el);
+  }), { threshold: .18, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('[data-r]').forEach(el => io.observe(el));
+
+  // rota do leva e traz desenha conforme o scroll
+  const map = document.getElementById('ltmap'), route = map.querySelector('.route');
+  const drawRoute = () => {
+    const r = map.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * .75)));
+    route.style.setProperty('--p', reduce ? 0 : 1 - p);
+  };
+  addEventListener('scroll', drawRoute, { passive: true }); drawRoute();
+
+  // luz que segue o mouse nos cartões
+  document.querySelectorAll('.card,.store').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+
+  // botões magnéticos (só com mouse)
+  if (!reduce && matchMedia('(hover:hover)').matches) document.querySelectorAll('.mag').forEach(b => {
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.translate = `${(e.clientX - r.left - r.width / 2) * .18}px ${(e.clientY - r.top - r.height / 2) * .28}px`; });
+    b.addEventListener('pointerleave', () => b.style.translate = '');
+  });
+
+  // parallax leve do celular no hero
+  const stage = document.querySelector('.stage');
+  if (!reduce && matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => {
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    stage.style.translate = `${x * -14}px ${y * -10}px`;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
