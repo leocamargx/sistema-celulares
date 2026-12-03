@@ -1,17 +1,52 @@
 {
-  "_leia": "Dados do site. Troque o que estiver marcado A_CONFIRMAR e rode: py -3.12 tools/build.py",
+  "_leia": "Dados do site. WhatsApp ainda A_CONFIRMAR. Depois de editar rode: sh tools/publicar.sh \"mensagem\"",
   "whatsapp": "5511900000000",
   "whatsapp_exibicao": "(11) 90000-0000",
   "whatsapp_mensagem": "Olá! Vim pelo site da Sistema Celulares e quero um orçamento.",
-  "instagram": "https://www.instagram.com/",
-  "instagram_usuario": "@sistemacelulares",
+  "instagram": "https://www.instagram.com/sistemascelulares/",
+  "instagram_usuario": "@sistemascelulares",
   "dominio": "https://leocamargx.github.io/sistema-celulares",
   "credito": "Leonardo Camargo",
   "lojas": [
-    {"nome": "Loja 1", "bairro": "Centro", "endereco": "Endereço a confirmar", "horario": "Seg a sex 9h–18h · Sáb 9h–13h", "maps": ""},
-    {"nome": "Loja 2", "bairro": "Bairro a confirmar", "endereco": "Endereço a confirmar", "horario": "Seg a sex 9h–18h · Sáb 9h–13h", "maps": ""},
-    {"nome": "Loja 3", "bairro": "Bairro a confirmar", "endereco": "Endereço a confirmar", "horario": "Seg a sex 9h–18h · Sáb 9h–13h", "maps": ""},
-    {"nome": "Loja 4", "bairro": "Bairro a confirmar", "endereco": "Endereço a confirmar", "horario": "Seg a sex 9h–18h · Sáb 9h–13h", "maps": ""},
-    {"nome": "Loja 5", "bairro": "Bairro a confirmar", "endereco": "Endereço a confirmar", "horario": "Seg a sex 9h–18h · Sáb 9h–13h", "maps": ""}
+    {
+      "nome": "Loja 1",
+      "bairro": "Centro",
+      "endereco": "Rua Nossa Senhora do Rosário, 151",
+      "telefone": "1140393217",
+      "horario": "",
+      "maps": ""
+    },
+    {
+      "nome": "Loja 2",
+      "bairro": "Jardim América",
+      "endereco": "Av. Adherbal da Costa Moreira, 562",
+      "telefone": "1128172406",
+      "horario": "",
+      "maps": ""
+    },
+    {
+      "nome": "Loja 3",
+      "bairro": "Jardim América",
+      "endereco": "Av. Adherbal da Costa Moreira, 196",
+      "telefone": "1148930664",
+      "horario": "",
+      "maps": ""
+    },
+    {
+      "nome": "Loja 4",
+      "bairro": "Supermercado Boa",
+      "endereco": "Av. Alfred Krupp, 600 · dentro do Supermercado Boa",
+      "telefone": "1148630355",
+      "horario": "",
+      "maps": ""
+    },
+    {
+      "nome": "Loja 5",
+      "bairro": "Supermercado Santa Fé",
+      "endereco": "Estrada da Bragantina, 925 · dentro do Supermercado Santa Fé",
+      "telefone": "1153813389",
+      "horario": "",
+      "maps": ""
+    }
   ]
 }

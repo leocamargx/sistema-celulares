@@ -13,23 +13,28 @@ def wa(msg): return f"https://wa.me/{D['whatsapp']}?text=" + urllib.parse.quote(
 def logo(uid, cls=""):
     return f'<svg viewBox="60 336 880 300" role="img" aria-label="Sistema Celulares">{L.lockup(uid, reveal_class=cls)}</svg>'
 
+def fone(t): return f"({t[:2]}) {t[2:-4]}-{t[-4:]}"
+
 cards = []
 for i, l in enumerate(D["lojas"], 1):
-    maps = l["maps"] or "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(f"Sistema Celulares {l['endereco']} Campo Limpo Paulista SP")
-    cards.append(f'''      <a class="store" href="{esc(maps)}" target="_blank" rel="noopener" data-r style="--d:{(i-1)*.07:.2f}s">
+    q = l["endereco"].split(" · ")[0]
+    maps = l["maps"] or "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(f"{q}, Campo Limpo Paulista - SP")
+    tel = f'<a class="hr" href="tel:+55{l["telefone"]}"><svg><use href="#i-tel"/></svg>{fone(l["telefone"])}</a>' if l.get("telefone") else ""
+    hr = f'<span class="hr"><svg><use href="#i-clock"/></svg>{esc(l["horario"])}</span>' if l.get("horario") else ""
+    cards.append(f'''      <div class="store" data-r style="--d:{(i-1)*.07:.2f}s">
         <div class="top"><span class="num">{esc(l['nome'])}</span><span class="pin"><svg><use href="#i-pin"/></svg></span></div>
         <h3>{esc(l['bairro'])}</h3>
         <p>{esc(l['endereco'])}<br>Campo Limpo Paulista · SP</p>
-        <span class="hr"><svg><use href="#i-clock"/></svg>{esc(l['horario'])}</span>
-        <span class="go">Ver rota no mapa<svg><use href="#i-arrow"/></svg></span>
-      </a>''')
+        {tel}{hr}
+        <a class="go" href="{esc(maps)}" target="_blank" rel="noopener">Ver rota no mapa<svg><use href="#i-arrow"/></svg></a>
+      </div>''')
 
 jsonld = {"@context": "https://schema.org", "@type": "ElectronicsStore", "name": "Sistema Celulares",
   "description": "Assistência técnica especializada em Android e iOS e venda de aparelhos novos.",
-  "foundingDate": "2009-05", "url": D["dominio"], "telephone": "+" + D["whatsapp"],
-  "areaServed": "Campo Limpo Paulista, SP", "sameAs": [D["instagram"]],
+  "foundingDate": "2009-05", "url": D["dominio"], "telephone": "+55" + D["lojas"][0]["telefone"],
+  "areaServed": "Campo Limpo Paulista e região, SP", "sameAs": [D["instagram"]],
   "department": [{"@type": "ElectronicsStore", "name": f"Sistema Celulares {l['bairro']}",
-     "address": {"@type": "PostalAddress", "streetAddress": l["endereco"], "addressLocality": "Campo Limpo Paulista", "addressRegion": "SP", "addressCountry": "BR"}} for l in D["lojas"]]}
+     "address": {"@type": "PostalAddress", "streetAddress": l["endereco"].split(" · ")[0], "addressLocality": "Campo Limpo Paulista", "addressRegion": "SP", "addressCountry": "BR"}, "telephone": "+55" + l["telefone"]} for l in D["lojas"]]}
 
 out = (T.replace("{{LOGO_NAV}}", logo("nav", "draw")).replace("{{LOGO_FOOT}}", logo("ft"))
   .replace("{{WA}}", esc(wa(D["whatsapp_mensagem"])))
